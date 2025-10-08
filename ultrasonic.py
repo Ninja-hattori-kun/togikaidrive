@@ -31,6 +31,9 @@ class Ultrasonic:
             sigoff=time.perf_counter()
             if sigoff - starttime > 0.02: 
                 break
+        else: # すでにHIGHのとき初期値の0を回避(測定距離が巨大になるのを防ぐ)
+            sigoff=time.perf_counter()
+
         # エコー信号の立ち上がり時間が音速の往復時間
         while(GPIO.input(self.echo)==GPIO.HIGH):
             sigon=time.perf_counter()
